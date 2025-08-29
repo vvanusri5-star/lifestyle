@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lifestyle | Dresses</title>
+  <meta name="description" content="Lifestyle — Trendy dresses and outfits. Shop the latest styles with a clean, fast, mobile‑first experience." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; /* dark base for glass UI */
+      --card:#11151b;
+      --muted:#7a8599;
+      --text:#e9eef7;
+      --brand:#5eead4; /* teal */
+      --brand-2:#a78bfa; /* purple */
+      --accent:#fcd34d; /* gold */
+      --ring: 0 10px 30px rgba(94,234,212,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background: radial-gradient(1200px 600px at 80% -100px, rgba(167,139,250,.25), transparent 60%),
+                  radial-gradient(1400px 800px at -10% -200px, rgba(94,234,212,.22), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:20px}
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:rgba(11,13,16,.6);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .brand .logo{
+      width:36px;height:36px;border-radius:12px;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2));
+      display:grid;place-items:center;color:#0b0d10;font-weight:900
+    }
+    .nav-actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      background:linear-gradient(135deg,rgba(94,234,212,.15),rgba(167,139,250,.15));
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--text);padding:10px 14px;border-radius:14px;
+      display:inline-flex;gap:8px;align-items:center;cursor:pointer;
+      transition:.2s transform,.2s box-shadow
+    }
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--ring)}
+    .icon{width:18px;height:18px;display:inline-block}
+
+    .hero{
+      display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;
+      padding:40px 20px 10px;max-width:1200px;margin:0 auto;
+    }
+    .hero-card{
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:24px; padding:26px; position:relative; overflow:hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,.3);
+    }
+    .hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.1;margin:6px 0 12px}
+    .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06)}
+    .searchbar{display:flex;gap:10px;margin-top:18px}
+    .searchbar input{
+      flex:1;border-radius:14px;padding:12px 14px;background:#0f1318;border:1px solid rgba(255,255,255,.06);color:var(--text)
+    }
+    .stats{display:flex;gap:16px;margin-top:16px;font-size:12px;color:var(--muted)}
+    .hero-img{
+      min-height:320px;border-radius:24px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.06)
+    }
+    .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .chip{
+      position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);
+      border:1px solid rgba(255,255,255,.2); padding:8px 12px; border-radius:999px; font-size:12px
+    }
+
+    .filters{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+    select, input[type="range"], .filters input[type="checkbox"]{
+      background:#0f1318;border:1px solid rgba(255,255,255,.08);color:var(--text);
+      padding:10px;border-radius:12px
+    }
+    .filters label{font-size:13px;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)} .hero{grid-template-columns:1fr} }
+    @media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:480px){.grid{grid-template-columns:1fr} }
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.06);border-radius:18px;overflow:hidden;position:relative
+    }
+    .card img{width:100%;height:280px;object-fit:cover;display:block}
+    .card-body{padding:12px 14px}
+    .price{font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    .tag{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.14);display:inline-block;margin-right:6px;color:#cfe6ff}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0d10;border:none}
+
+    .pillbar{display:flex;gap:8px;flex-wrap:wrap}
+
+    .newsletter{margin:40px 0;background:linear-gradient(135deg,rgba(94,234,212,.15),rgba(167,139,250,.15));border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:18px}
+    .newsletter form{display:flex;gap:10px}
+    .newsletter input{flex:1;border-radius:12px;background:#0f1318;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:12px}
+
+    footer{margin:30px 0 60px;color:var(--muted);font-size:13px}
+
+    .floating-cart{
+      position:fixed;right:16px;bottom:16px;z-index:60; display:flex;gap:10px;align-items:center
+    }
+    .cart-bubble{min-width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0d10;font-weight:800;border:1px solid rgba(255,255,255,.3)}
+
+    /* Quick view modal */
+    dialog{border:none;border-radius:16px;background:#0f1318;color:var(--text);padding:0;max-width:780px;width:92vw}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .modal-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px}
+    .modal-body img{width:100%;height:420px;object-fit:cover;border-radius:14px}
+    .close-x{cursor:pointer;background:transparent;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:6px}
+    @media (max-width:720px){.modal-body{grid-template-columns:1fr}.modal-body img{height:300px}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container">
+      <a class="brand" href="#" aria-label="Lifestyle home">
+        <span class="logo">L</span>
+        <span style="font-size:18px">Lifestyle</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn" id="themeToggle" title="Toggle theme">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Theme
+        </button>
+        <button class="btn" id="openCart" title="Cart">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          Cart <span class="cart-bubble" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="badge">✨ New Drop: Festive ’25</span>
+      <h1>Dress your mood. <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Lifestyle</span> has you covered.</h1>
+      <p class="muted">Discover trending silhouettes, luxe fabrics, and everyday staples. Free shipping over ₹999. COD & easy returns.</p>
+      <div class="searchbar">
+        <input id="search" type="search" placeholder="Search dresses — floral, bodycon, maxi…" aria-label="Search products" />
+        <button class="btn btn-primary" id="searchBtn">Search</button>
+      </div>
+      <div class="stats">
+        <span>⭐ 4.8/5 community rated</span>
+        <span>•</span>
+        <span>🚚 48h dispatch</span>
+        <span>•</span>
+        <span>🪙 Rewards on every order</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img alt="Lifestyle dresses" src="https://source.unsplash.com/900x640/?fashion,dress,model&sig=100"/>
+      <span class="chip">Curated by stylists • Updated daily</span>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="filters" aria-label="Filters">
+      <div>
+        <label for="category">Category</label><br>
+        <select id="category">
+          <option value="all">All</option>
+          <option value="party">Party</option>
+          <option value="ethnic">Ethnic</option>
+          <option value="casual">Casual</option>
+          <option value="work">Work</option>
+          <option value="maxi">Maxi</option>
+        </select>
+      </div>
+      <div>
+        <label for="size">Size</label><br>
+        <select id="size">
+          <option value="all">All</option>
+          <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option>
+        </select>
+      </div>
+      <div style="min-width:220px">
+        <label for="priceRange">Max Price: ₹<span id="priceOut">2999</span></label><br>
+        <input id="priceRange" type="range" min="599" max="4999" value="2999" step="100">
+      </div>
+      <div class="pillbar" id="pills">
+        <span class="tag">Free Shipping</span>
+        <span class="tag">New In</span>
+        <span class="tag">Bestsellers</span>
+        <span class="tag">Under ₹1999</span>
+      </div>
+      <div style="margin-left:auto">
+        <button class="btn" id="clearFilters">Reset</button>
+      </div>
+    </section>
+
+    <section class="grid" id="productGrid" aria-live="polite"></section>
+
+    <section class="newsletter">
+      <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:center">
+        <div>
+          <h3 style="margin:8px 0 6px">Get first dibs</h3>
+          <p class="muted">Join 50,000+ fashion lovers. Exclusive drops, extra coupons, style tips.</p>
+        </div>
+        <form onsubmit="event.preventDefault(); alert('Thanks for subscribing!'); this.reset();">
+          <input type="email" placeholder="you@example.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center">
+        <div>© <span id="year"></span> Lifestyle Fashion Pvt. Ltd.</div>
+        <div>Privacy • Terms • Support</div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="floating-cart">
+    <button class="btn" id="helpBtn" title="Help">Help</button>
+    <div class="cart-bubble" id="cartBubble">0</div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <dialog id="quickView">
+    <div class="modal-head">
+      <strong id="qvTitle">Quick View</strong>
+      <button class="close-x" onclick="closeQuickView()">✕</button>
+    </div>
+    <div class="modal-body">
+      <img id="qvImg" alt="Product preview" src=""/>
+      <div>
+        <div class="pillbar" id="qvTags"></div>
+        <p id="qvDesc" class="muted" style="margin:10px 0"></p>
+        <div style="display:flex;align-items:baseline;gap:8px">
+          <div class="price" id="qvPrice"></div>
+          <div class="muted" id="qvStrike" style="text-decoration:line-through"></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px">
+          <button class="btn btn-primary" id="qvAdd">Add to cart</button>
+          <button class="btn" onclick="closeQuickView()">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Product data (you can replace with your backend later)
+    const products = [
+      {id:1, name:'Floral Midi Dress', category:'casual', size:['S','M','L'], price:1799, mrp:2499, img:'https://source.unsplash.com/400x500/?floral,dress&sig=1', tags:['Floral','Lightweight']},
+      {id:2, name:'Sequin Party Dress', category:'party', size:['XS','S','M'], price:2999, mrp:3899, img:'https://source.unsplash.com/400x500/?sequin,dress&sig=2', tags:['Party','Shimmer']},
+      {id:3, name:'Khadi Ethnic Kurta Dress', category:'ethnic', size:['M','L','XL'], price:1599, mrp:2199, img:'https://source.unsplash.com/400x500/?ethnic,dress&sig=3', tags:['Handloom','Comfort']},
+      {id:4, name:'Black Bodycon', category:'party', size:['S','M'], price:2199, mrp:2999, img:'https://source.unsplash.com/400x500/?black,dress&sig=4', tags:['Stretch','Sculpt']},
+      {id:5, name:'Maxi Summer Dress', category:'maxi', size:['M','L'], price:1999, mrp:2799, img:'https://source.unsplash.com/400x500/?maxi,dress&sig=5', tags:['Vacation','Breezy']},
+      {id:6, name:'Wrap Work Dress', category:'work', size:['S','M','L'], price:1899, mrp:2599, img:'https://source.unsplash.com/400x500/?wrap,dress&sig=6', tags:['Office','Wrap']},
+      {id:7, name:'Denim Shirt Dress', category:'casual', size:['M','L','XL'], price:1499, mrp:1999, img:'https://source.unsplash.com/400x500/?denim,dress&sig=7', tags:['Denim','Easy Care']},
+      {id:8, name:'Anarkali Gown', category:'ethnic', size:['S','M','L','XL'], price:2799, mrp:3499, img:'https://source.unsplash.com/400x500/?anarkali,dress&sig=8', tags:['Festive','Flowy']},
+      {id:9, name:'Printed Smock Dress', category:'casual', size:['XS','S','M'], price:1299, mrp:1799, img:'https://source.unsplash.com/400x500/?printed,dress&sig=9', tags:['Smock','Soft']},
+      {id:10, name:'Satin Slip Dress', category:'party', size:['S','M'], price:2399, mrp:3099, img:'https://source.unsplash.com/400x500/?satin,dress&sig=10', tags:['Satin','Occasion']}
+    ];
+
+    const grid = document.getElementById('productGrid');
+    const search = document.getElementById('search');
+    const searchBtn = document.getElementById('searchBtn');
+    const category = document.getElementById('category');
+    const size = document.getElementById('size');
+    const priceRange = document.getElementById('priceRange');
+    const priceOut = document.getElementById('priceOut');
+    const clearFilters = document.getElementById('clearFilters');
+    const cartCount = document.getElementById('cartCount');
+    const cartBubble = document.getElementById('cartBubble');
+
+    let cart = 0;
+
+    function rupee(n){return '₹' + n.toLocaleString('en-IN')}
+
+    function render(items){
+      grid.innerHTML = '';
+      if(!items.length){
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1;padding:24px;text-align:center">No items match your filters. Try clearing filters or different search terms.</div>`;
+        return;
+      }
+      const tmpl = (p)=>`
+        <article class="card" tabindex="0" aria-label="${p.name} priced ${rupee(p.price)}">
+          <img alt="${p.name}" src="${p.img}" loading="lazy"/>
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <strong>${p.name}</strong>
+              <span class="muted">${p.category}</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:baseline;margin-top:6px">
+              <span class="price">${rupee(p.price)}</span>
+              <span class="muted" style="text-decoration:line-through">${rupee(p.mrp)}</span>
+            </div>
+            <div class="pillbar" style="margin-top:6px">${p.tags.map(t=>`<span class='tag'>${t}</span>`).join('')}</div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
+              <button class="btn" onclick='openQuickView(${JSON.stringify(p.id)})'>Quick View</button>
+            </div>
+          </div>
+        </article>`;
+      grid.insertAdjacentHTML('beforeend', items.map(tmpl).join(''));
+    }
+
+    function filter(){
+      const term = search.value.trim().toLowerCase();
+      const cat = category.value;
+      const sz = size.value;
+      const maxPrice = Number(priceRange.value);
+      priceOut.textContent = maxPrice;
+      const out = products.filter(p=>{
+        const matchesTerm = !term || p.name.toLowerCase().includes(term) || p.tags.join(' ').toLowerCase().includes(term);
+        const matchesCat = (cat==='all') || p.category===cat;
+        const matchesSize = (sz==='all') || p.size.includes(sz);
+        const matchesPrice = p.price <= maxPrice;
+        return matchesTerm && matchesCat && matchesSize && matchesPrice;
+      });
+      render(out);
+    }
+
+    function addToCart(id){
+      cart++;
+      cartCount.textContent = cart;
+      cartBubble.textContent = cart;
+      const item = products.find(p=>p.id===id);
+      const toast = document.createElement('div');
+      toast.textContent = `${item.name} added to cart`;
+      toast.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:80px;background:#0f1318;border:1px solid rgba(255,255,255,.15);padding:10px 14px;border-radius:12px;z-index:70;box-shadow:var(--ring)';
+      document.body.appendChild(toast);
+      setTimeout(()=>toast.remove(),1500);
+    }
+
+    // Quick view modal
+    const qv = document.getElementById('quickView');
+    const qvImg = document.getElementById('qvImg');
+    const qvTitle = document.getElementById('qvTitle');
+    const qvDesc = document.getElementById('qvDesc');
+    const qvPrice = document.getElementById('qvPrice');
+    const qvStrike = document.getElementById('qvStrike');
+    const qvTags = document.getElementById('qvTags');
+    const qvAdd = document.getElementById('qvAdd');
+
+    function openQuickView(id){
+      const p = products.find(x=>x.id===id);
+      qvImg.src = p.img.replace('400x500','800x600');
+      qvTitle.textContent = p.name;
+      qvDesc.textContent = 'Premium fabric • 7‑day returns • Pay on Delivery available';
+      qvPrice.textContent = rupee(p.price);
+      qvStrike.textContent = rupee(p.mrp);
+      qvTags.innerHTML = p.tags.map(t=>`<span class='tag'>${t}</span>`).join('');
+      qvAdd.onclick = ()=>{ addToCart(p.id); closeQuickView(); };
+      if(typeof qv.showModal === 'function'){ qv.showModal(); }
+      else { alert('Quick view not supported on this browser'); }
+    }
+    function closeQuickView(){ qv.close(); }
+    window.closeQuickView = closeQuickView;
+
+    // Events
+    [search, category, size, priceRange].forEach(el=>el.addEventListener('input', filter));
+    searchBtn.addEventListener('click', filter);
+    clearFilters.addEventListener('click', ()=>{ search.value=''; category.value='all'; size.value='all'; priceRange.value=2999; filter(); });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (light/dark glass)
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      const root = document.documentElement;
+      const dark = getComputedStyle(root).getPropertyValue('--bg').trim() === '#0b0d10';
+      if(dark){
+        root.style.setProperty('--bg','#f7f8fb');
+        root.style.setProperty('--card','#fff');
+        root.style.setProperty('--text','#0b0d10');
+        root.style.setProperty('--muted','#5b667a');
+      } else {
+        root.style.setProperty('--bg','#0b0d10');
+        root.style.setProperty('--card','#11151b');
+        root.style.setProperty('--text','#e9eef7');
+        root.style.setProperty('--muted','#7a8599');
+      }
+      document.body.style.background = dark ? '#f7f8fb' : 'radial-gradient(1200px 600px at 80% -100px, rgba(167,139,250,.25), transparent 60%), radial-gradient(1400px 800px at -10% -200px, rgba(94,234,212,.22), transparent 60%), var(--bg)';
+    });
+
+    // Help button easter egg
+    document.getElementById('helpBtn').addEventListener('click', ()=>{
+      alert('This is a demo storefront. Hook your API to load real products. Need help? Email: hello@lifestyle.example');
+    });
+
+    // Initial render
+    filter();
+  </script>
+</body>
+</html>
